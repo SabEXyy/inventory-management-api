@@ -1,0 +1,26 @@
+{
+  "name": "inventory-management-api",
+  "version": "1.0.0",
+  "description": "Web Dev Assignment 3 - Inventory and Data Management Backend API (Node.js, Express, MongoDB) by Shourya Yadav",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node src/seed/seedInventory.js",
+    "test": "node test/inventory.test.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "mongodb",
+    "mongoose",
+    "inventory-api",
+    "rest"
+  ],
+  "author": "Shourya Yadav (Roll No: 2501660027)",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5"
+  }
+}

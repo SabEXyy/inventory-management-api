@@ -1,0 +1,109 @@
+{
+  "info": {
+    "name": "Inventory Management API - Shourya Yadav (2501660027)",
+    "description": "Postman v2.1 Collection for Web Dev Assignment 3 Inventory API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Service Welcome",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5000/"
+      }
+    },
+    {
+      "name": "Health Status",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5000/api/health"
+      }
+    },
+    {
+      "name": "Create Inventory Product",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Gigabit 8-Port Managed Switch\",\n  \"sku\": \"NETW-SW-108\",\n  \"category\": \"Networking\",\n  \"price\": 2150,\n  \"quantity\": 16,\n  \"reorderLevel\": 6,\n  \"supplier\": \"TP-Link Enterprise\"\n}"
+        },
+        "url": "http://localhost:5000/api/products"
+      }
+    },
+    {
+      "name": "List Products (Filter & Paginate)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5000/api/products?category=Networking&sort=-price&page=1&limit=5"
+      }
+    },
+    {
+      "name": "Get Product By ID",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5000/api/products/PRODUCT_ID"
+      }
+    },
+    {
+      "name": "Update Product Fields",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 2299,\n  \"quantity\": 20\n}"
+        },
+        "url": "http://localhost:5000/api/products/PRODUCT_ID"
+      }
+    },
+    {
+      "name": "Adjust Stock Level",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"change\": -3\n}"
+        },
+        "url": "http://localhost:5000/api/products/PRODUCT_ID/stock"
+      }
+    },
+    {
+      "name": "Low Stock Alert Report",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5000/api/products/low-stock"
+      }
+    },
+    {
+      "name": "Category Aggregation Summary",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5000/api/products/summary"
+      }
+    },
+    {
+      "name": "Delete Product",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:5000/api/products/PRODUCT_ID"
+      }
+    }
+  ]
+}
